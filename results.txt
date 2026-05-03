@@ -1,0 +1,32 @@
+$ go run main.go
+Генерируем 100000000 целых чисел
+Сгенерировано чисел: 100000000
+Максимальное значение элемента: 999999
+Время поиска: 55631 мс.
+Максимальное значение элемента: 999999
+Время поиска: 26521 мс.
+
+
+
+
+$ go test -v -run TestGenerateRandomElements
+=== RUN   TestGenerateRandomElements
+--- PASS: TestGenerateRandomElements (0.00s)
+PASS
+ok      github.com/Yandex-Practicum/sprint9-final       0.014s
+
+----
+
+$ go test -v -run TestMaximum
+=== RUN   TestMaximum
+--- PASS: TestMaximum (0.00s)
+PASS
+ok      github.com/Yandex-Practicum/sprint9-final       0.014s
+
+----
+
+$ go test -v -run TestMaxChunks
+=== RUN   TestMaxChunks
+--- PASS: TestMaxChunks (0.00s)
+PASS
+ok      github.com/Yandex-Practicum/sprint9-final       0.013s
