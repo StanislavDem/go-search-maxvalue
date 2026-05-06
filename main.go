@@ -17,17 +17,13 @@ func generateRandomElements(size int) []int {
 	
 	// проверяем крайние случаи
     if size <= 0 {
-        return []int{}
-    }
-	// условие не выполняется, массив создаётся
-	    if size > 100_000_000 { // условный лимит
-        return []int{}
+        return nil // без данных
     }
 	// генератор случайных чисел
     rnd := rand.New(rand.NewSource(time.Now().UnixNano()))
     result := make([]int, size)
     for i := 0; i < size; i++ {
-        result[i] = rnd.Intn(1_000_000) // случайные числа до миллиона
+        result[i] = rnd.Int() // без ограничений
     }
     return result
 }
@@ -76,19 +72,10 @@ func maxChunks(data []int) int {
 
         wg.Add(1)
 		// запуск горутины для поиска максимума в текущем чанке
-        go func(idx, start, end int) {
+        go func(idx int, chunk []int) {
             defer wg.Done()
-			// инициализируем локальный максимум первым элементом чанка
-            localMax := data[start]
-			// проходим по всем элементам чанка
-            for _, v := range data[start:end] {
-                if v > localMax {
-                    localMax = v
-                }
-            }
-			// записываем результат в массив максимумов
-            maxValues[idx] = localMax
-        }(i, start, end) // передаём параметры в анонимную функцию
+            maxValues[idx] = maximum(chunk) // исп. func maximum
+        }(i, data[start:end])
     }
 
     wg.Wait()

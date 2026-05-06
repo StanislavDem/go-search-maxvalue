@@ -1,32 +1,67 @@
 $ go run main.go
 Генерируем 100000000 целых чисел
 Сгенерировано чисел: 100000000
-Максимальное значение элемента: 999999
-Время поиска: 55631 мс.
-Максимальное значение элемента: 999999
-Время поиска: 26521 мс.
+Максимальное значение элемента: 9223371901314986324
+Время поиска: 55039 мс.
+Максимальное значение элемента: 9223371901314986324
+Время поиска: 24854 мс.
 
 
 
 
 $ go test -v -run TestGenerateRandomElements
 === RUN   TestGenerateRandomElements
+=== RUN   TestGenerateRandomElements/positive_size
+=== RUN   TestGenerateRandomElements/zero_size
+=== RUN   TestGenerateRandomElements/negative_size
 --- PASS: TestGenerateRandomElements (0.00s)
+    --- PASS: TestGenerateRandomElements/positive_size (0.00s)
+    --- PASS: TestGenerateRandomElements/zero_size (0.00s)
+    --- PASS: TestGenerateRandomElements/negative_size (0.00s)
 PASS
-ok      github.com/Yandex-Practicum/sprint9-final       0.014s
+ok      github.com/Yandex-Practicum/sprint9-final       0.015s
+
 
 ----
 
 $ go test -v -run TestMaximum
 === RUN   TestMaximum
+=== RUN   TestMaximum/empty_slice
+=== RUN   TestMaximum/single_element
+=== RUN   TestMaximum/positive_numbers
+=== RUN   TestMaximum/negative_numbers
+=== RUN   TestMaximum/all_equal
+=== RUN   TestMaximum/large_values
 --- PASS: TestMaximum (0.00s)
+    --- PASS: TestMaximum/empty_slice (0.00s)
+    --- PASS: TestMaximum/single_element (0.00s)
+    --- PASS: TestMaximum/positive_numbers (0.00s)
+    --- PASS: TestMaximum/negative_numbers (0.00s)
+    --- PASS: TestMaximum/all_equal (0.00s)
+    --- PASS: TestMaximum/large_values (0.00s)
 PASS
-ok      github.com/Yandex-Practicum/sprint9-final       0.014s
+ok      github.com/Yandex-Practicum/sprint9-final       0.023s
+
 
 ----
 
 $ go test -v -run TestMaxChunks
 === RUN   TestMaxChunks
+=== RUN   TestMaxChunks/empty_slice
+=== RUN   TestMaxChunks/len_<_CHUNKS
+=== RUN   TestMaxChunks/len_==_CHUNKS
+=== RUN   TestMaxChunks/len_>_CHUNKS_exact_division
+=== RUN   TestMaxChunks/len_>_CHUNKS_non-exact_division
+=== RUN   TestMaxChunks/negative_values
+=== RUN   TestMaxChunks/all_equal
 --- PASS: TestMaxChunks (0.00s)
+    --- PASS: TestMaxChunks/empty_slice (0.00s)
+    --- PASS: TestMaxChunks/len_<_CHUNKS (0.00s)
+    --- PASS: TestMaxChunks/len_==_CHUNKS (0.00s)
+    --- PASS: TestMaxChunks/len_>_CHUNKS_exact_division (0.00s)
+    --- PASS: TestMaxChunks/len_>_CHUNKS_non-exact_division (0.00s)
+    --- PASS: TestMaxChunks/negative_values (0.00s)
+    --- PASS: TestMaxChunks/all_equal (0.00s)
 PASS
-ok      github.com/Yandex-Practicum/sprint9-final       0.013s
+ok      github.com/Yandex-Practicum/sprint9-final       0.014s
+
